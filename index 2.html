@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <title>Времето в България</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom, #87ceeb, #f0f8ff);
+      color: #333;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    select, button {
+      margin: 10px;
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #666;
+    }
+    button {
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #weather {
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 15px;
+      background: #ffffffc7;
+      border-radius: 10px;
+      display: inline-block;
+      min-width: 250px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Прогноза за времето</h1>
+
+  <label for="city">Избери град:</label>
+  <select id="city">
+    <option value="Sofia">София</option>
+    <option value="Plovdiv">Пловдив</option>
+    <option value="Varna">Варна</option>
+    <option value="Burgas">Бургас</option>
+    <option value="Ruse">Русе</option>
+    <option value="Stara Zagora">Стара Загора</option>
+    <option value="Pleven">Плевен</option>
+    <option value="Dobrich">Добрич</option>
+  </select>
+  <button onclick="getWeather()">Покажи времето</button>
+
+  <div id="weather">🌤 Избери град и натисни бутона.</div>
+
+  <script>
+    const apiKey = "ТВОЯ_API_KEY"; // смени с твоя API ключ
+
+    function getWeather() {
+      const city = document.getElementById("city").value;
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${city},BG&units=metric&lang=bg&appid=${apiKey}`;
+
+      fetch(url)
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById("weather").innerHTML =
+            `🌡 Температура: ${data.main.temp}°C <br>
+             ☁ Описание: ${data.weather[0].description} <br>
+             💨 Вятър: ${data.wind.speed} м/с`;
+        })
+        .catch(() => {
+          document.getElementById("weather").innerHTML = "❌ Няма данни!";
+        });
+    }
+  </script>
+</body>
+</html>
